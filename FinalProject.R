@@ -128,6 +128,7 @@ gHatSL <- SuperLearner(Y=ObsData$A, X=subset(ObsData, select= -c(A,Y)),
 gHat1W <- gHatSL$SL.predict
 gHat0W <- 1 - gHat1W
 summary(gHat1W) # The minimum isn't too crazy, so we shouldn't end up with insane weights
+qplot(gHat1W, xlab = 'Treatment Propensities', ylab= 'Count', main = 'Propensity Score Distribution')
 
 # Assign appropriate weights
 gHatAW <- rep(NA, n)
